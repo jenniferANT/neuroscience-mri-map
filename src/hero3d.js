@@ -222,7 +222,7 @@ export async function startHero(canvas, tip) {
     W = canvas.clientWidth; H = canvas.clientHeight; if (!W || !H) return;
     renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix();
     const vis = 2 * Math.tan(camera.fov * Math.PI / 360) * CAM_Z;
-    world.position.x = W > 900 ? vis * camera.aspect * 0.24 : 0;
+    world.position.x = W > 900 ? vis * camera.aspect * 0.26 : 0;
     world.position.y = W > 900 ? 0 : vis * 0.12;
     const sc = H / (2 * Math.tan(camera.fov * Math.PI / 360)) * pix;
     all.forEach(p => p.material.uniforms.uScale.value = sc);

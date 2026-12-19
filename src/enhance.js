@@ -10,14 +10,14 @@ const T = s => (window.I18N ? window.I18N.t(s) : s);
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 
 /* ---------- section dock: highlight where you are ---------- */
-const dockLinks = $$(".dock a");
+const dockLinks = $$(".topnav .navlinks a");
 dockLinks.forEach(a => {
   const sec = document.querySelector(a.getAttribute("href"));
   if (!sec) return;
   ScrollTrigger.create({ trigger: sec, start: "top 45%", end: "bottom 45%",
     onToggle: st => { if (st.isActive) dockLinks.forEach(x => x.toggleAttribute("aria-current", x === a)); } });
 });
-ScrollTrigger.create({ trigger: "header", start: "bottom 70%", onEnter: () => document.body.classList.add("past-hero"), onLeaveBack: () => document.body.classList.remove("past-hero") });
+ScrollTrigger.create({ trigger: "header", start: "bottom 72px", onEnter: () => document.body.classList.add("past-hero"), onLeaveBack: () => document.body.classList.remove("past-hero") });
 
 const mm = gsap.matchMedia();
 mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -34,8 +34,7 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
     // a language switch replaces the heading text; drop the split without restoring the old words
     addEventListener("langchange", () => { if (split) { tw.kill(); split = null; } }, { once: true });
   }
-  gsap.from("header .eyebrow, header .lead, header .stats li, header .tools > *, header .cue", { y: 22, opacity: 0, duration: 0.8, stagger: 0.06, ease: "power3.out", delay: 0.35 });
-  gsap.from(".topbar", { y: -20, opacity: 0, duration: 0.8, ease: "power2.out" });
+  gsap.from("header .eyebrow, header .lead, header .stats li, header .searchbox, header .chips > *, header .cue", { y: 22, opacity: 0, duration: 0.8, stagger: 0.06, ease: "power3.out", delay: 0.35 });
   /* hero text drifts up and fades as you scroll away */
   gsap.to("header .wrap", { yPercent: -18, opacity: 0.15, ease: "none", scrollTrigger: { trigger: "header", start: "top top", end: "bottom top", scrub: true } });
 

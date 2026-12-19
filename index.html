@@ -8,24 +8,27 @@
 <meta name="theme-color" content="#060b18">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=38efcd2c">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=ffbfbba8">
 </head>
 <body>
 <a class="skip" href="#mapband" data-i18n="skip">Skip to the concept map</a>
 <div id="progress" aria-hidden="true"></div>
+<nav class="topnav" aria-label="Sections" data-i18n-attr="aria-label=navAria">
+<a class="brand" href="#top"><b>Neuro</b>MRI</a>
+<div class="navlinks">
+<a href="#mapband" data-i18n="navMap">Map</a><a href="#dg-lab" data-i18n="navLab">Contrast lab</a><a href="#mri3d" data-i18n="navMri">3D MRI</a><a href="#diagrams" data-i18n="navDg">Diagrams</a><a href="#quiz" data-i18n="navQuiz">Quiz</a><a href="#brainstorm" data-i18n="navBs">Brainstorm</a>
+</div>
+<div class="lang" role="group" aria-label="Language · Ngôn ngữ">
+<button type="button" data-lang="vi" aria-pressed="false" lang="vi" title="Tiếng Việt">VI</button><button type="button" data-lang="en" aria-pressed="true" lang="en" title="English">EN</button>
+</div>
+</nav>
 
-<header class="band hero">
+<header class="band hero" id="top">
 <div class="aurora" aria-hidden="true"></div>
 <canvas id="hero3d" role="img" aria-label="3D brain made of points, with the concept graph inside it. Drag to turn it, click a node to open it." data-i18n-attr="aria-label=heroAria"></canvas>
 <span id="hero-tip" class="hero-tip" hidden></span>
 <div class="wrap">
-<div class="topbar">
-<span class="brand"><b>Neuro</b>MRI</span>
-<div class="lang" role="group" aria-label="Language · Ngôn ngữ">
-<button type="button" data-lang="vi" aria-pressed="false" lang="vi" title="Tiếng Việt">VI</button><button type="button" data-lang="en" aria-pressed="true" lang="en" title="English">EN</button>
-</div>
-</div>
 <p class="eyebrow" data-i18n="eyebrow">Interactive study atlas · neuroscience × MRI</p>
 <h1 data-i18n="h1">Neuroscience &amp; MRI concept map</h1>
 <p class="lead" data-i18n="lead">Every concept is a node; every line is a stated relationship. Pick a node to read it, follow its links, test yourself and keep notes. Domains 01 and 02 are complete; gold nodes preview where they lead in Domains 03 and 04.</p>
@@ -36,23 +39,29 @@
 <li><b>3D</b><span data-i18n="stMri">real MRI brain</span></li>
 </ul>
 <div class="tools">
-<input id="q" type="search" placeholder="Search concepts, e.g. T2*, myelin, k-space" aria-label="Search concepts" data-i18n-attr="placeholder=searchPh;aria-label=searchAria">
+<div class="searchbox">
+<input id="q" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list" placeholder="Search concepts, e.g. T2*, myelin, k-space" aria-label="Search concepts" data-i18n-attr="placeholder=searchPh;aria-label=searchAria">
+<ul id="sugg" role="listbox" hidden></ul>
+</div>
+<div class="chips">
 <button class="chip" data-f="1" aria-pressed="true"><i style="background:var(--d1)"></i><span data-i18n="chip1">01 Neuroscience</span></button>
 <button class="chip" data-f="2" aria-pressed="true"><i style="background:var(--d2)"></i><span data-i18n="chip2">02 MRI physics</span></button>
 <button class="chip" data-f="34" aria-pressed="true"><i style="background:var(--nx)"></i><span data-i18n="chip34">03–04 preview</span></button>
 <button class="chip" data-f="0" aria-pressed="true"><i style="border:2px dashed #fff"></i><span data-i18n="chip0">My nodes</span></button>
 </div>
+</div>
 <a class="cue" href="#mapband"><span data-i18n="cue">Scroll to explore</span> <i aria-hidden="true"></i></a>
 </div>
 </header>
 
-<nav class="dock" aria-label="Sections" data-i18n-attr="aria-label=navAria">
-<a href="#mapband" data-i18n="navMap">Map</a><a href="#dg-lab" data-i18n="navLab">Contrast lab</a><a href="#mri3d" data-i18n="navMri">3D MRI</a><a href="#diagrams" data-i18n="navDg">Diagrams</a><a href="#quiz" data-i18n="navQuiz">Quiz</a><a href="#brainstorm" data-i18n="navBs">Brainstorm</a>
-</nav>
 
 <section class="band mapband" id="mapband">
 <div class="wrap grid">
 <div>
+<div class="mapbar">
+<p class="legend"><span><i style="background:var(--d1)"></i><span data-i18n="lg1">Neuroscience</span></span><span><i style="background:var(--d2)"></i><span data-i18n="lg2">MRI physics</span></span><span><i style="background:var(--nx)"></i><span data-i18n="lg3">Imaging preview</span></span><span><i class="dash"></i><span data-i18n="chip0">My nodes</span></span></p>
+<button type="button" class="btn ghost sm" id="clearsel" hidden data-i18n="clearSel">Clear selection</button>
+</div>
 <svg id="map" role="img" aria-label="Concept map of neuroscience and MRI physics" data-i18n-attr="aria-label=mapAria"></svg>
 <p class="maphint" data-i18n="mapHint">Drag nodes to rearrange. Selecting a node shows its relationships as labelled arrows.</p>
 </div>
@@ -280,8 +289,8 @@
 
 <script src="js/data.js?v=84d09776"></script>
 <script src="js/data.vi.js?v=50948264"></script>
-<script src="js/i18n.js?v=2272ff3e"></script>
-<script src="js/app.js?v=59ba1855"></script>
-<script type="module" src="js/build/enhance-3AKKK7LJ.js"></script>
+<script src="js/i18n.js?v=3f9c16ea"></script>
+<script src="js/app.js?v=340b2382"></script>
+<script type="module" src="js/build/enhance-H5LB7AKP.js"></script>
 </body>
 </html>

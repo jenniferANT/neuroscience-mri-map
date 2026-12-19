@@ -72,7 +72,8 @@ function draw(){
   h+=`<g style="--i:${N.indexOf(n)}" class="n d${n.d}${n.id===sel?" sel":""}${dim?" dim":""}" data-id="${esc(n.id)}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})" tabindex="0" role="button" aria-label="${esc(n.t)}"><circle r="${n.id===sel?10:7}"/><text x="${right?12:-12}" y="4.5" text-anchor="${right?"start":"end"}">${esc(n.t)}</text></g>`});
  svg.innerHTML=h+labels;
 }
-function select(id,scroll){sel=id&&byId(id)?id:null;draw();renderPanel();
+function select(id,scroll){sel=id&&byId(id)?id:null;draw();renderPanel();$("#clearsel").hidden=!sel;
+ if(!sel){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
  if(sel){try{history.replaceState(null,"","#"+sel)}catch(e){}}
  if(scroll&&innerWidth<=900)$("#panel").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})}
 
@@ -89,13 +90,14 @@ svg.addEventListener("keydown",ev=>{const g=ev.target.closest&&ev.target.closest
 const P=$("#panel");
 const intro=()=>isVi()?`<p class="tag d1">Bắt đầu từ đây</p><h2>Chọn một khái niệm</h2><p>Nút đỏ là nền tảng khoa học thần kinh, nút xanh là vật lý MRI, nút vàng là các chủ đề hình ảnh học mà chúng dẫn tới. Mỗi nút mở ra phần giải thích, các mối quan hệ có nhãn, nguồn tham khảo và câu hỏi ôn tập, kèm chỗ để bạn ghi chú.</p><p>Lộ trình gợi ý: <button class="lk" data-sel="neuron">Nơ-ron</button> → <button class="lk" data-sel="myelin">Myelin</button> → <button class="lk" data-sel="t1">Thư giãn T1</button> → <button class="lk" data-sel="trte">TR &amp; TE</button> → <button class="lk" data-sel="t1wt2w">Ảnh T1w &amp; T2w</button>.</p><p>Lộ trình thứ hai tới fMRI: <button class="lk" data-sel="synapse">Synap hóa học</button> → <button class="lk" data-sel="nvc">Kết hợp thần kinh–mạch</button> → <button class="lk" data-sel="t2">T2 &amp; T2*</button> → <button class="lk" data-sel="fmri">fMRI &amp; BOLD</button>.</p>`:`<p class="tag d1">Start here</p><h2>Pick a concept</h2><p>Red nodes are neuroscience foundations, blue nodes MRI physics, gold nodes the imaging topics they lead to. Each opens an explanation, its labelled relationships, sources and recall questions, with space for your notes.</p><p>Suggested path: <button class="lk" data-sel="neuron">Neuron</button> → <button class="lk" data-sel="myelin">Myelin</button> → <button class="lk" data-sel="t1">T1 relaxation</button> → <button class="lk" data-sel="trte">TR &amp; TE</button> → <button class="lk" data-sel="t1wt2w">T1w &amp; T2w images</button>.</p><p>A second path into fMRI: <button class="lk" data-sel="synapse">Chemical synapse</button> → <button class="lk" data-sel="nvc">Neurovascular coupling</button> → <button class="lk" data-sel="t2">T2 &amp; T2*</button> → <button class="lk" data-sel="fmri">fMRI &amp; BOLD</button>.</p>`;
 const DGN={neuron:"Neuron and synapse diagram",ap:"Action potential trace",chain:"MRI signal chain",lab:"Contrast lab"};
+const closeBtn=()=>`<button class="x" data-close="1" aria-label="${tr("Close")}" title="${tr("Close")}">×</button>`;
 function renderPanel(){
  const n=sel&&byId(sel);if(!n){P.innerHTML=intro();return}
  const E=allEdges(),out=E.filter(e=>e[0]===n.id),inn=E.filter(e=>e[2]===n.id);
  const rel=out.map(e=>`<li>${tr("This")} <span>${esc(e[1])}</span> <button class="lk" data-sel="${esc(e[2])}">${esc(byId(e[2])?.t)}</button></li>`).join("")+inn.map(e=>`<li><button class="lk" data-sel="${esc(e[0])}">${esc(byId(e[0])?.t)}</button> <span>${esc(e[1])}</span> ${tr("this")}</li>`).join("");
  if(n.mine){const m=n.mine;
-  P.innerHTML=`<p class="tag d0">${DOM[0]}</p><h2>${esc(m.label)}</h2>${m.note?`<p style="white-space:pre-wrap">${esc(m.note)}</p>`:""}<h3>${tr("How it connects")}</h3><ul class="rel">${rel||`<li class=mute>${tr("Not linked yet.")}</li>`}</ul><p style="margin-top:16px"><button class="btn ghost" data-del="${esc(m.id)}">${tr("Delete node")}</button></p>`;return}
- P.innerHTML=`<p class="tag d${n.d}">${DOM[n.d]}</p><h2>${esc(n.tt||n.t)}</h2><div class="sum">${n.s}</div>${n.dg?`<p class="godg"><button class="lk" data-go="${n.dg}">${tr(DGN[n.dg])} ↓</button></p>`:""}
+  P.innerHTML=`${closeBtn()}<p class="tag d0">${DOM[0]}</p><h2>${esc(m.label)}</h2>${m.note?`<p style="white-space:pre-wrap">${esc(m.note)}</p>`:""}<h3>${tr("How it connects")}</h3><ul class="rel">${rel||`<li class=mute>${tr("Not linked yet.")}</li>`}</ul><p style="margin-top:16px"><button class="btn ghost" data-del="${esc(m.id)}">${tr("Delete node")}</button></p>`;return}
+ P.innerHTML=`${closeBtn()}<p class="tag d${n.d}">${DOM[n.d]}</p><h2>${esc(n.tt||n.t)}</h2><div class="sum">${n.s}</div>${n.dg?`<p class="godg"><button class="lk" data-go="${n.dg}">${tr(DGN[n.dg])} ↓</button></p>`:""}
  <h3>${tr("How it connects")}</h3><ul class="rel">${rel}</ul>
  <h3>${tr("Check yourself")}</h3>${n.q.map(x=>`<details><summary>${esc(x[0])}</summary><p>${esc(x[1])}</p></details>`).join("")}
  <h3>${tr("Sources")}</h3><ol class="refs">${n.r.map(refHtml).join("")}</ol>
@@ -106,13 +108,32 @@ let ntimer=null;
 P.addEventListener("input",ev=>{if(ev.target.id!=="note")return;const id=ev.target.dataset.id,v=ev.target.value;$("#nstat").textContent=tr("Saving…");clearTimeout(ntimer);
  ntimer=setTimeout(()=>{store.notes[id]=v;saveLocal();if(db){db.doc("notes/"+id).set({id,text:v,at:Date.now()}).then(()=>{const s=$("#nstat");if(s)s.textContent=tr("Saved to your account")}).catch(()=>{const s=$("#nstat");if(s)s.textContent=tr("Saved in this browser; account sync failed")})}else{const s=$("#nstat");if(s)s.textContent=tr("Saved in this browser")}},700)});
 P.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
+ if(b.dataset.close){select(null);return}
  if(b.dataset.sel)select(b.dataset.sel,true);
  else if(b.dataset.go){const el=document.getElementById("dg-"+b.dataset.go);el&&el.scrollIntoView({block:"start"})}
  else if(b.dataset.del){if(b.dataset.armed){delMine(b.dataset.del)}else{b.dataset.armed=1;b.textContent=tr("Tap again to delete");b.className="btn warn"}}});
 
 /* ---------- search & filters ---------- */
-$("#q").addEventListener("input",ev=>{query=ev.target.value.trim();draw();
- if(query){const hit=allNodes().filter(vis).find(n=>n.t.toLowerCase().includes(query.toLowerCase()))||allNodes().filter(vis).find(matches);if(hit&&hit.id!==sel){sel=hit.id;draw();renderPanel()}}});
+const qEl=$("#q"),sg=$("#sugg");let sgi=-1,hits=[];
+const still=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+function hideSugg(){sg.hidden=true;qEl.setAttribute("aria-expanded","false");qEl.removeAttribute("aria-activedescendant")}
+function paintSugg(){sg.querySelectorAll("[role=option]").forEach((li,i)=>li.setAttribute("aria-selected",String(i===sgi)));if(sgi>=0){qEl.setAttribute("aria-activedescendant","sg"+sgi);const li=$("#sg"+sgi);li&&li.scrollIntoView({block:"nearest"})}}
+function renderSugg(){const q=query.toLowerCase();if(!q){hideSugg();return}
+ const all=allNodes().filter(vis),inT=n=>n.t.toLowerCase().includes(q)||!!(n._en&&n._en.t.toLowerCase().includes(q));
+ hits=all.filter(inT).concat(all.filter(n=>!inT(n)&&matches(n))).slice(0,8);sgi=hits.length?0:-1;
+ sg.innerHTML=hits.length?hits.map((n,i)=>`<li role="option" id="sg${i}" data-id="${esc(n.id)}"><i class="dot d${n.d}"></i><b>${esc(n.t)}</b><span>${esc((DOM[n.d]||"").replace(/^.*·\s*/,""))}</span></li>`).join(""):`<li class="none">${tr("No matches")}</li>`;
+ sg.hidden=false;qEl.setAttribute("aria-expanded","true");paintSugg()}
+function pickSugg(id){hideSugg();select(id);$("#mapband").scrollIntoView({behavior:still()?"auto":"smooth",block:"start"})}
+qEl.addEventListener("input",ev=>{query=ev.target.value.trim();draw();renderSugg()});
+qEl.addEventListener("keydown",ev=>{if(sg.hidden&&ev.key!=="Enter")return;
+ if(ev.key==="ArrowDown"||ev.key==="ArrowUp"){ev.preventDefault();if(hits.length){sgi=(sgi+(ev.key==="ArrowDown"?1:-1)+hits.length)%hits.length;paintSugg()}}
+ else if(ev.key==="Enter"){ev.preventDefault();if(sgi>=0&&hits[sgi])pickSugg(hits[sgi].id)}
+ else if(ev.key==="Escape"){hideSugg()}});
+qEl.addEventListener("focus",()=>{if(query)renderSugg()});
+qEl.addEventListener("blur",()=>setTimeout(hideSugg,150));
+sg.addEventListener("mousedown",ev=>ev.preventDefault());
+sg.addEventListener("click",ev=>{const li=ev.target.closest("[data-id]");if(li)pickSugg(li.dataset.id)});
+$("#clearsel").addEventListener("click",()=>select(null));
 document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{const f=b.dataset.f;show[f]=!show[f];b.setAttribute("aria-pressed",show[f]);draw()}));
 
 /* ---------- signal chain ---------- */
@@ -223,7 +244,7 @@ const h0=decodeURIComponent(location.hash.slice(1));select(byId(h0)?h0:null);
 renderMine();lab();nextQ();
 let lastW=W;const ro=new ResizeObserver(()=>{const w=Math.round(svg.clientWidth);if(Math.abs(w-lastW)>30){const was=lastW<640,now=w<640;lastW=w;layout(was===now);draw()}});ro.observe(svg);
 addEventListener("langchange",()=>{layout(true);draw();const ta=$("#note"),txt=ta&&ta.value;renderPanel();const tb=$("#note");if(tb&&txt!=null)tb.value=txt;
- renderChain();lab();if(cur)showQ(true);renderLinkOpts();renderMine();setSync(synced)});
+ renderChain();lab();if(cur)showQ(true);if(!sg.hidden)renderSugg();renderLinkOpts();renderMine();setSync(synced)});
 addEventListener("hashchange",()=>{const h=decodeURIComponent(location.hash.slice(1));if(byId(h)&&h!==sel)select(h)});
 
 (async()=>{try{
