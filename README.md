@@ -13,6 +13,20 @@ Notes, your own nodes and quiz progress are stored in the browser (localStorage)
 - `js/data.js` — concepts (`NMAP.NODES`), relationships (`NMAP.EDGES`), references (`NMAP.REFS`)
 - `js/app.js` — map layout, panel, contrast lab, quiz, brainstorm
 
+## 3D and motion (added Dec 2026)
+
+- `src/enhance.js`: GSAP scroll motion; lazy-loads the other two modules.
+- `src/hero3d.js`: Three.js 3D view of the concept graph in the header (built from `js/data.js`).
+- `src/mri3d.js`: NiiVue viewer of the MNI152 template (`data/mni152.nii.gz`), with landmark buttons.
+
+These are bundled into `js/build/` (committed, so the site still deploys as plain files). Only after editing `src/` run:
+
+```
+npm install && npm run build
+```
+
+Editing `js/data.js` needs no build; the 3D header picks up new concepts automatically.
+
 ## Run locally
 
 No build step. Open `index.html` in a browser, or serve the folder:

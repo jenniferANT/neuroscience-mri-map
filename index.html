@@ -12,6 +12,8 @@
 <body>
 
 <header class="band">
+<canvas id="hero3d" aria-label="3D view of the concept graph. Drag to turn it, click a node to open it." role="img"></canvas>
+<span id="hero-tip" class="hero-tip" hidden></span>
 <div class="wrap">
 <h1>Neuroscience &amp; MRI concept map</h1>
 <p>Every concept is a node; every line is a stated relationship. Pick a node to read it, follow its links, test yourself and keep notes. Domains 01 and 02 are complete; gold nodes preview where they lead in Domains 03 and 04.</p>
@@ -66,6 +68,36 @@
 </div>
 </div>
 <p class="small mute" style="margin-top:16px;max-width:90ch">Simplified equations. Spin echo: S = PD·(1 − e<sup>−TR/T1</sup>)·e<sup>−TE/T2</sup>. Inversion recovery: S = PD·|1 − 2e<sup>−TI/T1</sup> + e<sup>−TR/T1</sup>|·e<sup>−TE/T2</sup>. White and grey matter T1/T2 at 3 T from Stanisz et al. 2005 (in vitro tissue); CSF values and proton densities are approximate. Brightness is relative to the brightest tissue. The slice is a schematic, not a real scan.</p>
+</div>
+</section>
+
+<section class="band mri" id="mri3d">
+<div class="wrap">
+<h2>3D MRI viewer: find the structures in a real brain</h2>
+<p class="mute" style="max-width:72ch;margin-top:10px">This is a real T1-weighted template, the MNI152 average of many adult brains, so white matter is bright and CSF is dark, just as the contrast lab predicts. Pick a landmark to jump to it, click anywhere on a slice to move the crosshair, and switch to 3D to turn the whole brain.</p>
+<div class="mrigrid">
+<div class="ctl">
+<div class="seg views" role="group" aria-label="View">
+<button type="button" data-view="0" aria-pressed="false">Axial</button><button type="button" data-view="1" aria-pressed="false">Coronal</button><button type="button" data-view="2" aria-pressed="false">Sagittal</button><button type="button" data-view="3" aria-pressed="true">All planes</button><button type="button" data-view="4" aria-pressed="false">3D</button>
+</div>
+<div class="clip" hidden>
+<label class="chk"><input type="checkbox" id="nv-cut"> Cut the brain open</label>
+<label for="nv-depth" class="small">Cut depth</label>
+<input type="range" id="nv-depth" min="-40" max="40" step="1" value="0">
+</div>
+<p class="small" style="font-weight:600;margin:18px 0 6px">Landmarks</p>
+<div class="marks" id="nv-marks"></div>
+<div id="nv-info" aria-live="polite"><p class="small mute">Pick a landmark to see what it is and where it sits.</p></div>
+</div>
+<div>
+<div class="nvbox"><canvas id="nv"></canvas>
+<div class="nvover"><p id="nv-status" class="small"></p><button type="button" class="btn" id="nv-load">Load the 3D brain (about 5 MB)</button></div>
+</div>
+<p class="small mute" id="nv-where" style="margin-top:8px">&nbsp;</p>
+<p class="small mute">Click or drag on a slice to move the crosshair. Scroll over a slice to step through it. Right-drag adjusts contrast. In 3D, drag to rotate.</p>
+</div>
+</div>
+<p class="small mute" style="margin-top:16px;max-width:90ch">Template: ICBM 152 Nonlinear 2009 (Fonov et al. 2011), via the NiiVue demo images. Copyright (C) 1993–2009 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University. Landmark positions are approximate and for study only, not for clinical use. Viewer: <a href="https://github.com/niivue/niivue" target="_blank" rel="noopener">NiiVue</a> (BSD-2).</p>
 </div>
 </section>
 
@@ -218,5 +250,6 @@
 
 <script src="js/data.js"></script>
 <script src="js/app.js"></script>
+<script type="module" src="js/build/enhance.js"></script>
 </body>
 </html>
