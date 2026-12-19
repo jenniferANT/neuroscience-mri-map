@@ -13,19 +13,20 @@ Notes, your own nodes and quiz progress are stored in the browser (localStorage)
 - `js/data.js` — concepts (`NMAP.NODES`), relationships (`NMAP.EDGES`), references (`NMAP.REFS`)
 - `js/app.js` — map layout, panel, contrast lab, quiz, brainstorm
 
-## 3D and motion (added Dec 2026)
+## 3D, motion and Vietnamese (Dec 2026)
 
-- `src/enhance.js`: GSAP scroll motion; lazy-loads the other two modules.
-- `src/hero3d.js`: Three.js 3D view of the concept graph in the header (built from `js/data.js`).
-- `src/mri3d.js`: NiiVue viewer of the MNI152 template (`data/mni152.nii.gz`), with landmark buttons.
+- `src/enhance.js`: GSAP scroll motion (progress bar, section reveals, action potential drawn on scroll, saltatory spike on the neuron diagram, 3D card tilt, section dock). All motion is off under `prefers-reduced-motion`.
+- `src/hero3d.js`: Three.js header: a point-cloud brain sampled from the MNI152 template (`data/brain-points.bin`, made by `npm run points`) with the concept graph inside it and spikes travelling along the relationships.
+- `src/mri3d.js`: NiiVue viewer of the MNI152 template (`data/mni152.nii.gz`), with landmark buttons in both languages.
+- `js/i18n.js` + `js/data.vi.js`: English / Tiếng Việt switch (VI · EN in the header, remembered per browser, `?lang=vi` in the URL also works). Page text uses `data-i18n` keys; concepts, questions and relationships are translated in `js/data.vi.js`.
 
-These are bundled into `js/build/` (committed, so the site still deploys as plain files). Only after editing `src/` run:
+After editing anything in `src/`, `css/` or `js/`, run:
 
 ```
 npm install && npm run build
 ```
 
-Editing `js/data.js` needs no build; the 3D header picks up new concepts automatically.
+The build writes content-hashed files to `js/build/` and stamps `?v=` hashes into `index.html`, so a new deploy is never hidden by the browser or GitHub Pages cache.
 
 ## Run locally
 

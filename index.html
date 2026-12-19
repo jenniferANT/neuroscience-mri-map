@@ -4,34 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neuro MRI knowledge map</title>
-<meta name="description" content="An interactive concept map for studying neuroscience and brain MRI physics. Click a concept node to read a short explanation, follow labelled links to related concepts, check sources and answer recall questions. Includes a neuron and synapse diagram, an action potential trace, an MRI signal chain, a T1/T2 contrast simulator, a flashcard quiz and a brainstorm space for adding your own nodes. Similar to a knowledge graph, mind map or study atlas.">
+<meta name="description" content="An interactive concept map for studying neuroscience and brain MRI physics, in English and Vietnamese. Click a concept node to read a short explanation, follow labelled links to related concepts, check sources and answer recall questions. Includes a 3D brain, a real MRI viewer, a neuron and synapse diagram, an action potential trace, an MRI signal chain, a T1/T2 contrast simulator, a flashcard quiz and a brainstorm space for adding your own nodes.">
+<meta name="theme-color" content="#060b18">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=38efcd2c">
 </head>
 <body>
+<a class="skip" href="#mapband" data-i18n="skip">Skip to the concept map</a>
+<div id="progress" aria-hidden="true"></div>
 
-<header class="band">
-<canvas id="hero3d" aria-label="3D view of the concept graph. Drag to turn it, click a node to open it." role="img"></canvas>
+<header class="band hero">
+<div class="aurora" aria-hidden="true"></div>
+<canvas id="hero3d" role="img" aria-label="3D brain made of points, with the concept graph inside it. Drag to turn it, click a node to open it." data-i18n-attr="aria-label=heroAria"></canvas>
 <span id="hero-tip" class="hero-tip" hidden></span>
 <div class="wrap">
-<h1>Neuroscience &amp; MRI concept map</h1>
-<p>Every concept is a node; every line is a stated relationship. Pick a node to read it, follow its links, test yourself and keep notes. Domains 01 and 02 are complete; gold nodes preview where they lead in Domains 03 and 04.</p>
-<div class="tools">
-<input id="q" type="search" placeholder="Search concepts, e.g. T2*, myelin, k-space" aria-label="Search concepts">
-<button class="chip" data-f="1" aria-pressed="true"><i style="background:var(--d1)"></i>01 Neuroscience</button>
-<button class="chip" data-f="2" aria-pressed="true"><i style="background:var(--d2)"></i>02 MRI physics</button>
-<button class="chip" data-f="34" aria-pressed="true"><i style="background:var(--nx)"></i>03–04 preview</button>
-<button class="chip" data-f="0" aria-pressed="true"><i style="border:2px dashed #fff"></i>My nodes</button>
+<div class="topbar">
+<span class="brand"><b>Neuro</b>MRI</span>
+<div class="lang" role="group" aria-label="Language · Ngôn ngữ">
+<button type="button" data-lang="vi" aria-pressed="false" lang="vi" title="Tiếng Việt">VI</button><button type="button" data-lang="en" aria-pressed="true" lang="en" title="English">EN</button>
 </div>
+</div>
+<p class="eyebrow" data-i18n="eyebrow">Interactive study atlas · neuroscience × MRI</p>
+<h1 data-i18n="h1">Neuroscience &amp; MRI concept map</h1>
+<p class="lead" data-i18n="lead">Every concept is a node; every line is a stated relationship. Pick a node to read it, follow its links, test yourself and keep notes. Domains 01 and 02 are complete; gold nodes preview where they lead in Domains 03 and 04.</p>
+<ul class="stats" aria-label="At a glance" data-i18n-attr="aria-label=statsAria">
+<li><b data-count="concepts">0</b><span data-i18n="stConcepts">concepts</span></li>
+<li><b data-count="links">0</b><span data-i18n="stLinks">relationships</span></li>
+<li><b data-count="questions">0</b><span data-i18n="stQs">recall questions</span></li>
+<li><b>3D</b><span data-i18n="stMri">real MRI brain</span></li>
+</ul>
+<div class="tools">
+<input id="q" type="search" placeholder="Search concepts, e.g. T2*, myelin, k-space" aria-label="Search concepts" data-i18n-attr="placeholder=searchPh;aria-label=searchAria">
+<button class="chip" data-f="1" aria-pressed="true"><i style="background:var(--d1)"></i><span data-i18n="chip1">01 Neuroscience</span></button>
+<button class="chip" data-f="2" aria-pressed="true"><i style="background:var(--d2)"></i><span data-i18n="chip2">02 MRI physics</span></button>
+<button class="chip" data-f="34" aria-pressed="true"><i style="background:var(--nx)"></i><span data-i18n="chip34">03–04 preview</span></button>
+<button class="chip" data-f="0" aria-pressed="true"><i style="border:2px dashed #fff"></i><span data-i18n="chip0">My nodes</span></button>
+</div>
+<a class="cue" href="#mapband"><span data-i18n="cue">Scroll to explore</span> <i aria-hidden="true"></i></a>
 </div>
 </header>
 
-<section class="band mapband">
+<nav class="dock" aria-label="Sections" data-i18n-attr="aria-label=navAria">
+<a href="#mapband" data-i18n="navMap">Map</a><a href="#dg-lab" data-i18n="navLab">Contrast lab</a><a href="#mri3d" data-i18n="navMri">3D MRI</a><a href="#diagrams" data-i18n="navDg">Diagrams</a><a href="#quiz" data-i18n="navQuiz">Quiz</a><a href="#brainstorm" data-i18n="navBs">Brainstorm</a>
+</nav>
+
+<section class="band mapband" id="mapband">
 <div class="wrap grid">
 <div>
-<svg id="map" role="img" aria-label="Concept map of neuroscience and MRI physics"></svg>
-<p class="maphint">Drag nodes to rearrange. Selecting a node shows its relationships as labelled arrows.</p>
+<svg id="map" role="img" aria-label="Concept map of neuroscience and MRI physics" data-i18n-attr="aria-label=mapAria"></svg>
+<p class="maphint" data-i18n="mapHint">Drag nodes to rearrange. Selecting a node shows its relationships as labelled arrows.</p>
 </div>
 <aside id="panel" aria-live="polite"></aside>
 </div>
@@ -39,77 +62,80 @@
 
 <section class="band lab" id="dg-lab">
 <div class="wrap">
-<h2>Contrast lab: why white matter is bright on T1 and dark on T2</h2>
-<p class="mute" style="max-width:70ch;margin-top:10px">Move TR, TE and TI and watch the same three tissues swap brightness. This is the core idea that links Domain 02 physics to every brain scan you will read.</p>
+<p class="kicker" data-i18n="labKick">Domain 02 · hands-on</p>
+<h2 data-i18n="labH">Contrast lab: why white matter is bright on T1 and dark on T2</h2>
+<p class="mute intro" data-i18n="labP">Move TR, TE and TI and watch the same three tissues swap brightness. This is the core idea that links Domain 02 physics to every brain scan you will read.</p>
 <div class="labgrid">
 <div class="ctl">
-<div class="seg" role="radiogroup" aria-label="Sequence">
-<label><input type="radio" name="seq" id="lab-se" value="se" checked> Spin echo</label>
-<label><input type="radio" name="seq" id="lab-ir" value="ir"> Inversion recovery</label>
+<div class="seg" role="radiogroup" aria-label="Sequence" data-i18n-attr="aria-label=seqAria">
+<label><input type="radio" name="seq" id="lab-se" value="se" checked> <span data-i18n="se">Spin echo</span></label>
+<label><input type="radio" name="seq" id="lab-ir" value="ir"> <span data-i18n="ir">Inversion recovery</span></label>
 </div>
-<label for="lab-tr">TR, repetition time <output id="o-tr"></output></label>
+<label for="lab-tr"><span data-i18n="trL">TR, repetition time</span> <output id="o-tr"></output></label>
 <input type="range" id="lab-tr" min="100" max="10000" step="50" value="500">
-<label for="lab-te">TE, echo time <output id="o-te"></output></label>
+<label for="lab-te"><span data-i18n="teL">TE, echo time</span> <output id="o-te"></output></label>
 <input type="range" id="lab-te" min="5" max="300" step="1" value="15">
-<label for="lab-ti">TI, inversion time <output id="o-ti"></output></label>
+<label for="lab-ti"><span data-i18n="tiL">TI, inversion time</span> <output id="o-ti"></output></label>
 <input type="range" id="lab-ti" min="50" max="4000" step="10" value="2400">
 <div class="presets">
-<button data-p="t1">T1-weighted</button><button data-p="pd">Proton density</button><button data-p="t2">T2-weighted</button><button data-p="flair">FLAIR</button>
+<button data-p="t1" data-i18n="pT1">T1-weighted</button><button data-p="pd" data-i18n="pPD">Proton density</button><button data-p="t2" data-i18n="pT2">T2-weighted</button><button data-p="flair">FLAIR</button>
 </div>
 <p id="readout"></p>
 <div class="bars" id="bars"></div>
 </div>
 <div>
-<svg id="slice" viewBox="0 0 440 330" role="img" aria-label="Schematic axial brain slice shaded by simulated signal"></svg>
+<svg id="slice" viewBox="0 0 440 330" role="img" aria-label="Schematic axial brain slice shaded by simulated signal" data-i18n-attr="aria-label=sliceAria"></svg>
 <div class="labout curves">
 <div><p class="small mute" style="margin:8px 0 4px" id="c1t">Longitudinal recovery, Mz</p><svg id="c1" viewBox="0 0 320 190"></svg></div>
-<div><p class="small mute" style="margin:8px 0 4px">Transverse decay at readout</p><svg id="c2" viewBox="0 0 320 190"></svg></div>
+<div><p class="small mute" style="margin:8px 0 4px" data-i18n="c2t">Transverse decay at readout</p><svg id="c2" viewBox="0 0 320 190"></svg></div>
 </div>
 </div>
 </div>
-<p class="small mute" style="margin-top:16px;max-width:90ch">Simplified equations. Spin echo: S = PD·(1 − e<sup>−TR/T1</sup>)·e<sup>−TE/T2</sup>. Inversion recovery: S = PD·|1 − 2e<sup>−TI/T1</sup> + e<sup>−TR/T1</sup>|·e<sup>−TE/T2</sup>. White and grey matter T1/T2 at 3 T from Stanisz et al. 2005 (in vitro tissue); CSF values and proton densities are approximate. Brightness is relative to the brightest tissue. The slice is a schematic, not a real scan.</p>
+<p class="small mute" style="margin-top:16px;max-width:90ch" data-i18n="labNote">Simplified equations. Spin echo: S = PD·(1 − e<sup>−TR/T1</sup>)·e<sup>−TE/T2</sup>. Inversion recovery: S = PD·|1 − 2e<sup>−TI/T1</sup> + e<sup>−TR/T1</sup>|·e<sup>−TE/T2</sup>. White and grey matter T1/T2 at 3 T from Stanisz et al. 2005 (in vitro tissue); CSF values and proton densities are approximate. Brightness is relative to the brightest tissue. The slice is a schematic, not a real scan.</p>
 </div>
 </section>
 
 <section class="band mri" id="mri3d">
 <div class="wrap">
-<h2>3D MRI viewer: find the structures in a real brain</h2>
-<p class="mute" style="max-width:72ch;margin-top:10px">This is a real T1-weighted template, the MNI152 average of many adult brains, so white matter is bright and CSF is dark, just as the contrast lab predicts. Pick a landmark to jump to it, click anywhere on a slice to move the crosshair, and switch to 3D to turn the whole brain.</p>
+<p class="kicker" data-i18n="mriKick">Domain 03 · real anatomy</p>
+<h2 data-i18n="mriH">3D MRI viewer: find the structures in a real brain</h2>
+<p class="mute intro" data-i18n="mriP">This is a real T1-weighted template, the MNI152 average of many adult brains, so white matter is bright and CSF is dark, just as the contrast lab predicts. Pick a landmark to jump to it, click anywhere on a slice to move the crosshair, and switch to 3D to turn the whole brain.</p>
 <div class="mrigrid">
 <div class="ctl">
-<div class="seg views" role="group" aria-label="View">
-<button type="button" data-view="0" aria-pressed="false">Axial</button><button type="button" data-view="1" aria-pressed="false">Coronal</button><button type="button" data-view="2" aria-pressed="false">Sagittal</button><button type="button" data-view="3" aria-pressed="true">All planes</button><button type="button" data-view="4" aria-pressed="false">3D</button>
+<div class="seg views" role="group" aria-label="View" data-i18n-attr="aria-label=viewAria">
+<button type="button" data-view="0" aria-pressed="false" data-i18n="vAx">Axial</button><button type="button" data-view="1" aria-pressed="false" data-i18n="vCo">Coronal</button><button type="button" data-view="2" aria-pressed="false" data-i18n="vSa">Sagittal</button><button type="button" data-view="3" aria-pressed="true" data-i18n="vAll">All planes</button><button type="button" data-view="4" aria-pressed="false">3D</button>
 </div>
 <div class="clip" hidden>
-<label class="chk"><input type="checkbox" id="nv-cut"> Cut the brain open</label>
-<label for="nv-depth" class="small">Cut depth</label>
+<label class="chk"><input type="checkbox" id="nv-cut"> <span data-i18n="cut">Cut the brain open</span></label>
+<label for="nv-depth" class="small" data-i18n="cutDepth">Cut depth</label>
 <input type="range" id="nv-depth" min="-40" max="40" step="1" value="0">
 </div>
-<p class="small" style="font-weight:600;margin:18px 0 6px">Landmarks</p>
+<p class="small" style="font-weight:600;margin:18px 0 6px" data-i18n="marks">Landmarks</p>
 <div class="marks" id="nv-marks"></div>
-<div id="nv-info" aria-live="polite"><p class="small mute">Pick a landmark to see what it is and where it sits.</p></div>
+<div id="nv-info" aria-live="polite"><p class="small mute" data-i18n="marksHint">Pick a landmark to see what it is and where it sits.</p></div>
 </div>
 <div>
 <div class="nvbox"><canvas id="nv"></canvas>
-<div class="nvover"><p id="nv-status" class="small"></p><button type="button" class="btn" id="nv-load">Load the 3D brain (about 5 MB)</button></div>
+<div class="nvover"><p id="nv-status" class="small"></p><button type="button" class="btn" id="nv-load" data-i18n="nvLoad">Load the 3D brain (about 5 MB)</button></div>
 </div>
 <p class="small mute" id="nv-where" style="margin-top:8px">&nbsp;</p>
-<p class="small mute">Click or drag on a slice to move the crosshair. Scroll over a slice to step through it. Right-drag adjusts contrast. In 3D, drag to rotate.</p>
+<p class="small mute" data-i18n="nvHelp">Click or drag on a slice to move the crosshair. Scroll over a slice to step through it. Right-drag adjusts contrast. In 3D, drag to rotate.</p>
 </div>
 </div>
-<p class="small mute" style="margin-top:16px;max-width:90ch">Template: ICBM 152 Nonlinear 2009 (Fonov et al. 2011), via the NiiVue demo images. Copyright (C) 1993–2009 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University. Landmark positions are approximate and for study only, not for clinical use. Viewer: <a href="https://github.com/niivue/niivue" target="_blank" rel="noopener">NiiVue</a> (BSD-2).</p>
+<p class="small mute" style="margin-top:16px;max-width:90ch" data-i18n="nvCredit">Template: ICBM 152 Nonlinear 2009 (Fonov et al. 2011), via the NiiVue demo images. Copyright (C) 1993–2009 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University. Landmark positions are approximate and for study only, not for clinical use. Viewer: <a href="https://github.com/niivue/niivue" target="_blank" rel="noopener">NiiVue</a> (BSD-2).</p>
 </div>
 </section>
 
-<section class="band dg">
+<section class="band dg" id="diagrams">
 <div class="wrap">
-<h2>Diagrams</h2>
+<p class="kicker" data-i18n="dgKick">Domain 01 · how a signal travels</p>
+<h2 data-i18n="dgH">Diagrams</h2>
 <div class="dgrid">
-<div class="wide" id="dg-neuron">
-<h3>Neuron, myelin and a chemical synapse</h3>
+<div class="wide tilt" id="dg-neuron">
+<h3 data-i18n="dgNeuronH">Neuron, myelin and a chemical synapse</h3>
 <div class="scroll">
-<svg viewBox="0 0 960 370" style="min-width:720px" role="img" aria-label="Neuron with myelinated axon and a magnified chemical synapse">
-<g stroke="var(--d1)" stroke-linecap="round" fill="none">
+<svg id="neuronsvg" viewBox="0 0 960 370" style="min-width:720px" role="img" aria-label="Neuron with myelinated axon and a magnified chemical synapse" data-i18n-attr="aria-label=neuronAria">
+<g stroke="var(--d1)" stroke-linecap="round" fill="none" class="dend">
 <path d="M110 190 L60 120 L30 95 M60 120 L48 70" stroke-width="4"/>
 <path d="M95 175 L40 175 L14 160 M40 175 L18 196" stroke-width="4"/>
 <path d="M100 215 L60 268 L30 290 M60 268 L70 318" stroke-width="4"/>
@@ -119,11 +145,12 @@
 <path d="M560 190 L596 150 M560 190 L604 190 M560 190 L596 232" stroke-width="3"/>
 </g>
 <circle cx="110" cy="190" r="32" fill="var(--d1soft)" stroke="var(--d1)" stroke-width="3"/>
-<circle cx="110" cy="190" r="11" fill="var(--d1)"/>
+<circle cx="110" cy="190" r="11" fill="var(--d1)" class="nucleus"/>
 <rect x="172" y="182" width="32" height="16" rx="4" fill="var(--d2)"/>
-<g fill="var(--nxsoft)" stroke="var(--nx)" stroke-width="2">
+<g fill="var(--nxsoft)" stroke="var(--nx)" stroke-width="2" class="sheath">
 <rect x="214" y="178" width="72" height="24" rx="12"/><rect x="296" y="178" width="72" height="24" rx="12"/><rect x="378" y="178" width="72" height="24" rx="12"/><rect x="460" y="178" width="72" height="24" rx="12"/>
 </g>
+<g class="spikes" aria-hidden="true"><circle class="spike" cx="0" cy="0" r="9"/></g>
 <g fill="var(--d1)"><circle cx="600" cy="148" r="8"/><circle cx="608" cy="190" r="8"/><circle cx="600" cy="234" r="8"/></g>
 <g stroke="var(--ink)" stroke-width="1.6" fill="none">
 <path d="M230 140 L500 140" marker-end="url(#dgar)"/>
@@ -131,82 +158,84 @@
 </g>
 <defs><marker id="dgar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
 <g class="lbl">
-<text x="232" y="130">Action potential travels this way</text>
-<text x="14" y="40">Dendrites (receive input)</text>
-<text x="110" y="352" text-anchor="middle">Soma (cell body, nucleus)</text>
-<text x="196" y="244">Axon initial segment</text>
-<text x="196" y="260" style="fill:var(--mute)">spike starts here</text>
-<text x="298" y="278">Node of Ranvier</text>
-<text x="414" y="312" text-anchor="middle">Myelin sheath (oligodendrocyte in CNS,</text>
-<text x="414" y="330" text-anchor="middle">Schwann cell in PNS)</text>
-<text x="600" y="268" text-anchor="middle">Axon</text><text x="600" y="284" text-anchor="middle">terminals</text>
+<text x="232" y="130" data-i18n="n1">Action potential travels this way</text>
+<text x="14" y="40" data-i18n="n2">Dendrites (receive input)</text>
+<text x="110" y="352" text-anchor="middle" data-i18n="n3">Soma (cell body, nucleus)</text>
+<text x="196" y="244" data-i18n="n4">Axon initial segment</text>
+<text x="196" y="260" style="fill:var(--mute)" data-i18n="n5">spike starts here</text>
+<text x="298" y="278" data-i18n="n6">Node of Ranvier</text>
+<text x="414" y="312" text-anchor="middle" data-i18n="n7">Myelin sheath (oligodendrocyte in CNS,</text>
+<text x="414" y="330" text-anchor="middle" data-i18n="n8">Schwann cell in PNS)</text>
+<text x="600" y="268" text-anchor="middle" data-i18n="n9">Axon</text><text x="600" y="284" text-anchor="middle" data-i18n="n10">terminals</text>
 </g>
 <g stroke="var(--mute)" stroke-dasharray="4 4" fill="none"><path d="M610 182 L640 40"/><path d="M610 198 L640 350"/></g>
 <rect x="640" y="30" width="310" height="325" rx="12" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>
 <path d="M660 80 Q795 50 930 80 L930 176 Q795 196 660 176 Z" fill="var(--d1soft)" stroke="var(--d1)" stroke-width="2"/>
-<g fill="none" stroke="var(--d1)" stroke-width="2"><circle cx="745" cy="118" r="12"/><circle cx="788" cy="98" r="12"/><circle cx="826" cy="128" r="12"/><circle cx="874" cy="110" r="12"/><circle cx="800" cy="150" r="12"/><path d="M782 181 A13 13 0 0 1 808 181"/></g>
-<g fill="var(--d1)"><circle cx="745" cy="118" r="2.5"/><circle cx="788" cy="98" r="2.5"/><circle cx="826" cy="128" r="2.5"/><circle cx="874" cy="110" r="2.5"/><circle cx="800" cy="150" r="2.5"/><circle cx="790" cy="200" r="3"/><circle cx="800" cy="210" r="3"/><circle cx="812" cy="199" r="3"/><circle cx="806" cy="220" r="3"/><circle cx="820" cy="212" r="3"/></g>
+<g fill="none" stroke="var(--d1)" stroke-width="2" class="vesicles"><circle cx="745" cy="118" r="12"/><circle cx="788" cy="98" r="12"/><circle cx="826" cy="128" r="12"/><circle cx="874" cy="110" r="12"/><circle cx="800" cy="150" r="12"/><path d="M782 181 A13 13 0 0 1 808 181"/></g>
+<g fill="var(--d1)"><circle cx="745" cy="118" r="2.5"/><circle cx="788" cy="98" r="2.5"/><circle cx="826" cy="128" r="2.5"/><circle cx="874" cy="110" r="2.5"/><circle cx="800" cy="150" r="2.5"/></g>
+<g fill="var(--d1)" class="release"><circle cx="790" cy="200" r="3"/><circle cx="800" cy="210" r="3"/><circle cx="812" cy="199" r="3"/><circle cx="806" cy="220" r="3"/><circle cx="820" cy="212" r="3"/></g>
 <g fill="var(--d2)"><rect x="700" y="170" width="16" height="14" rx="2"/><rect x="890" y="166" width="16" height="14" rx="2"/></g>
 <path d="M660 240 Q795 226 930 240 L930 345 L660 345 Z" fill="var(--d2soft)" stroke="var(--d2)" stroke-width="2"/>
 <g fill="var(--d2)"><rect x="790" y="226" width="8" height="22" rx="2"/><rect x="806" y="226" width="8" height="22" rx="2"/></g>
 <path d="M862 232 l4 14 l4 -14 l4 14 l4 -14 l4 14 l4 -14" fill="none" stroke="var(--d2)" stroke-width="3" stroke-linejoin="round"/>
 <g stroke="var(--ink)" stroke-width="1.4" fill="none"><path d="M708 168 L708 146"/><path d="M802 252 L760 288"/><path d="M876 250 L860 288"/><path d="M802 252 L802 268" marker-end="url(#dgar)"/></g>
 <g class="lbl">
-<text x="672" y="52" style="font-weight:600">Presynaptic terminal</text>
-<text x="874" y="92" text-anchor="middle">Vesicles</text>
-<text x="672" y="140">Ca²⁺ channel</text>
-<text x="672" y="216">Cleft ~20–40 nm</text>
-<text x="672" y="300">Ionotropic receptor</text>
-<text x="672" y="318" style="fill:var(--mute)">pore opens in ms</text>
-<text x="815" y="300">Metabotropic</text>
-<text x="815" y="318" style="fill:var(--mute)">G-protein, slower</text>
-<text x="672" y="340" style="font-weight:600">Postsynaptic cell</text>
+<text x="672" y="52" style="font-weight:600" data-i18n="s1">Presynaptic terminal</text>
+<text x="874" y="92" text-anchor="middle" data-i18n="s2">Vesicles</text>
+<text x="672" y="140" data-i18n="s3">Ca²⁺ channel</text>
+<text x="672" y="216" data-i18n="s4">Cleft ~20–40 nm</text>
+<text x="672" y="300" data-i18n="s5">Ionotropic receptor</text>
+<text x="672" y="318" style="fill:var(--mute)" data-i18n="s6">pore opens in ms</text>
+<text x="815" y="300" data-i18n="s7">Metabotropic</text>
+<text x="815" y="318" style="fill:var(--mute)" data-i18n="s8">G-protein, slower</text>
+<text x="672" y="340" style="font-weight:600" data-i18n="s9">Postsynaptic cell</text>
 </g>
 </svg>
 </div>
-<p class="small mute">Ca²⁺ entering through voltage-gated channels triggers vesicle fusion and transmitter release in under a millisecond (Südhof 2013). Schematic; not to scale.</p>
+<p class="small mute" data-i18n="neuronNote">Ca²⁺ entering through voltage-gated channels triggers vesicle fusion and transmitter release in under a millisecond (Südhof 2013). Schematic; not to scale.</p>
 </div>
 
-<div id="dg-ap">
-<h3>Action potential</h3>
-<svg viewBox="0 0 560 310" role="img" aria-label="Action potential voltage trace">
+<div id="dg-ap" class="tilt">
+<h3 data-i18n="apH">Action potential</h3>
+<svg viewBox="0 0 560 310" role="img" aria-label="Action potential voltage trace" data-i18n-attr="aria-label=apAria">
 <g stroke="var(--line)" stroke-width="1"><path d="M60 47 L540 47 M60 116 L540 116 M60 236 L540 236"/></g>
 <path d="M60 210 L540 210" stroke="var(--mute)" stroke-dasharray="5 4"/>
 <path d="M60 30 L60 280 L540 280" stroke="var(--ink)" fill="none"/>
-<path d="M60 236 L156 236 C170 236 178 222 185 210 C196 150 205 60 218 56 C232 52 250 150 268 215 C280 250 295 255 310 253 C360 250 420 238 492 236 L540 236" fill="none" stroke="var(--d1)" stroke-width="3.5" stroke-linejoin="round"/>
+<path id="aptrace" d="M60 236 L156 236 C170 236 178 222 185 210 C196 150 205 60 218 56 C232 52 250 150 268 215 C280 250 295 255 310 253 C360 250 420 238 492 236 L540 236" fill="none" stroke="var(--d1)" stroke-width="3.5" stroke-linejoin="round"/>
 <g font-size="12.5"><text x="52" y="51" text-anchor="end">+40</text><text x="52" y="120" text-anchor="end">0</text><text x="52" y="214" text-anchor="end">−55</text><text x="52" y="240" text-anchor="end">−70</text>
 <text x="60" y="298" text-anchor="middle">0</text><text x="156" y="298" text-anchor="middle">1</text><text x="252" y="298" text-anchor="middle">2</text><text x="348" y="298" text-anchor="middle">3</text><text x="444" y="298" text-anchor="middle">4</text><text x="540" y="298" text-anchor="middle">5 ms</text></g>
-<g class="lbl">
-<text x="196" y="80" text-anchor="end">Na⁺ in:</text><text x="196" y="97" text-anchor="end">depolarisation</text>
-<text x="252" y="120">K⁺ out, Na⁺ channels</text><text x="252" y="137">inactivate: repolarisation</text>
-<text x="318" y="272">after-hyperpolarisation</text>
-<text x="400" y="204">threshold ≈ −55 mV</text>
-<text x="66" y="228">rest ≈ −70 mV</text>
+<g class="lbl aplbl">
+<text x="196" y="80" text-anchor="end" data-i18n="a1">Na⁺ in:</text><text x="196" y="97" text-anchor="end" data-i18n="a2">depolarisation</text>
+<text x="252" y="120" data-i18n="a3">K⁺ out, Na⁺ channels</text><text x="252" y="137" data-i18n="a4">inactivate: repolarisation</text>
+<text x="318" y="272" data-i18n="a5">after-hyperpolarisation</text>
+<text x="400" y="204" data-i18n="a6">threshold ≈ −55 mV</text>
+<text x="66" y="228" data-i18n="a7">rest ≈ −70 mV</text>
 </g>
 </svg>
-<p class="small mute">Typical values, mV versus ms; they vary by neuron type. Quantitative model: Hodgkin &amp; Huxley 1952.</p>
+<p class="small mute" data-i18n="apNote">Typical values, mV versus ms; they vary by neuron type. Quantitative model: Hodgkin &amp; Huxley 1952.</p>
 </div>
 
 <div id="dg-chain">
-<h3>MRI signal chain</h3>
-<p class="small mute">From a proton to a pixel. Each step opens its concept.</p>
+<h3 data-i18n="chainH">MRI signal chain</h3>
+<p class="small mute" data-i18n="chainP">From a proton to a pixel. Each step opens its concept.</p>
 <div class="chain" id="chain"></div>
 </div>
 </div>
 </div>
 </section>
 
-<section class="band quiz">
+<section class="band quiz" id="quiz">
 <div class="wrap">
-<h2>Self-check</h2>
-<p class="mute" style="max-width:70ch;margin-top:10px">Retrieval beats rereading. Answer in your head first, then reveal. Cards you mark for review come back more often.</p>
+<p class="kicker" data-i18n="quizKick">Retrieval practice</p>
+<h2 data-i18n="quizH">Self-check</h2>
+<p class="mute intro" data-i18n="quizP">Retrieval beats rereading. Answer in your head first, then reveal. Cards you mark for review come back more often.</p>
 <div class="qrow">
-<label for="qdom" class="small" style="font-weight:600">Deck</label>
-<select id="qdom"><option value="all">All domains</option><option value="1">01 Neuroscience</option><option value="2">02 MRI physics</option><option value="34">03–04 preview</option></select>
+<label for="qdom" class="small" style="font-weight:600" data-i18n="deck">Deck</label>
+<select id="qdom"><option value="all" data-i18n="dAll">All domains</option><option value="1" data-i18n="chip1">01 Neuroscience</option><option value="2" data-i18n="chip2">02 MRI physics</option><option value="34" data-i18n="chip34">03–04 preview</option></select>
 <span class="small mute" id="qstat"></span>
 </div>
 <div class="meter"><b id="qmeter"></b></div>
-<div class="card">
+<div class="card" id="qcard">
 <p class="tag" id="qtag"></p>
 <p id="qq"></p>
 <div id="qa" hidden></div>
@@ -215,24 +244,25 @@
 </div>
 </section>
 
-<section class="band bs">
+<section class="band bs" id="brainstorm">
 <div class="wrap">
-<h2>Brainstorm: add your own nodes</h2>
-<p class="mute" style="max-width:70ch;margin-top:10px">A question, an idea, a paper you read, a link you suspect. Attach it to a concept with a relationship and it joins the map as a dashed node. <span id="sync"></span></p>
+<p class="kicker" data-i18n="bsKick">Your space</p>
+<h2 data-i18n="bsH">Brainstorm: add your own nodes</h2>
+<p class="mute intro"><span data-i18n="bsP">A question, an idea, a paper you read, a link you suspect. Attach it to a concept with a relationship and it joins the map as a dashed node.</span> <span id="sync"></span></p>
 <div class="two">
 <form id="bs">
-<label for="bs-label">Your node</label>
-<input id="bs-label" required maxlength="80" placeholder="e.g. Does myelin loss change T1 in depression?">
-<label for="bs-link">Connect to</label>
+<label for="bs-label" data-i18n="bsNode">Your node</label>
+<input id="bs-label" required maxlength="80" placeholder="e.g. Does myelin loss change T1 in depression?" data-i18n-attr="placeholder=bsNodePh">
+<label for="bs-link" data-i18n="bsLink">Connect to</label>
 <select id="bs-link"></select>
-<label for="bs-rel">Relationship</label>
-<input id="bs-rel" maxlength="60" placeholder="e.g. questions, is an example of, contradicts">
-<label for="bs-note">Notes</label>
-<textarea id="bs-note" maxlength="2000" placeholder="Why this matters, where you saw it, what to check next"></textarea>
-<p style="margin-top:12px"><button class="btn" type="submit">Add to map</button></p>
+<label for="bs-rel" data-i18n="bsRel">Relationship</label>
+<input id="bs-rel" maxlength="60" placeholder="e.g. questions, is an example of, contradicts" data-i18n-attr="placeholder=bsRelPh">
+<label for="bs-note" data-i18n="bsNote">Notes</label>
+<textarea id="bs-note" maxlength="2000" placeholder="Why this matters, where you saw it, what to check next" data-i18n-attr="placeholder=bsNotePh"></textarea>
+<p style="margin-top:12px"><button class="btn" type="submit" data-i18n="bsAdd">Add to map</button></p>
 </form>
 <div>
-<h3 style="margin-top:0">My nodes</h3>
+<h3 style="margin-top:0" data-i18n="chip0">My nodes</h3>
 <ul id="mine"></ul>
 </div>
 </div>
@@ -241,15 +271,17 @@
 
 <footer class="band">
 <div class="wrap">
-<h2>Sources</h2>
-<p class="mute small" style="margin-top:10px">Journal articles were checked against PubMed for authors, year, journal and identifiers. Textbooks are standard references for foundational material.</p>
+<h2 data-i18n="srcH">Sources</h2>
+<p class="mute small" style="margin-top:10px" data-i18n="srcP">Journal articles were checked against PubMed for authors, year, journal and identifiers. Textbooks are standard references for foundational material.</p>
 <ol id="allrefs"></ol>
-<p class="small mute" style="margin-top:16px">To extend: each concept is one entry in the NODES list in js/data.js (id, domain, label, explanation, sources, questions) and each relationship is one line in EDGES. Domains 03–06 slot in the same way.</p>
+<p class="small mute" style="margin-top:16px" data-i18n="srcExt">To extend: each concept is one entry in the NODES list in js/data.js (id, domain, label, explanation, sources, questions) and each relationship is one line in EDGES. Domains 03–06 slot in the same way.</p>
 </div>
 </footer>
 
-<script src="js/data.js"></script>
-<script src="js/app.js"></script>
-<script type="module" src="js/build/enhance.js"></script>
+<script src="js/data.js?v=84d09776"></script>
+<script src="js/data.vi.js?v=50948264"></script>
+<script src="js/i18n.js?v=2272ff3e"></script>
+<script src="js/app.js?v=59ba1855"></script>
+<script type="module" src="js/build/enhance-3AKKK7LJ.js"></script>
 </body>
 </html>

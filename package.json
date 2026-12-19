@@ -1,9 +1,10 @@
 {
   "name": "neuroscience-mri-map",
   "private": true,
-  "description": "Builds js/build/ from src/. The site itself needs no build: only src/ changes require npm run build.",
+  "description": "Builds js/build/ from src/ and cache-busts index.html. Run npm run build after editing src/, css/ or js/.",
   "scripts": {
-    "build": "esbuild src/enhance.js src/hero3d.js src/mri3d.js --bundle --splitting --format=esm --minify --target=es2020 --outdir=js/build --chunk-names=chunk-[hash]"
+    "build": "node scripts/build.mjs",
+    "points": "node scripts/brain-points.mjs"
   },
   "devDependencies": {
     "@niivue/niivue": "0.69.0",
