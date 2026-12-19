@@ -5,13 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neuro MRI knowledge map</title>
 <meta name="description" content="An interactive concept map for studying neuroscience and brain MRI physics, in English and Vietnamese. Click a concept node to read a short explanation, follow labelled links to related concepts, check sources and answer recall questions. Includes a 3D brain, a real MRI viewer, a neuron and synapse diagram, an action potential trace, an MRI signal chain, a T1/T2 contrast simulator, a flashcard quiz and a brainstorm space for adding your own nodes.">
-<meta name="theme-color" content="#060b18">
+<meta name="theme-color" content="#fffdf8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=ffbfbba8">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Paytone+One&family=Pangolin&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=9e046eaa">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter>
+</defs>
+<symbol id="dd-cloud" viewBox="0 0 300 110"><path d="M22 82 C4 80 2 56 26 52 C22 30 52 20 68 36 C76 12 112 8 126 32 C142 10 184 16 188 42 C212 28 244 40 238 62 C270 58 292 78 270 92 C250 104 212 96 190 99 C160 104 122 96 96 101 C70 106 40 100 22 82 Z" fill="#fff" stroke="#111" stroke-width="3.2" stroke-linejoin="round"/></symbol>
+<symbol id="dd-neuron" viewBox="0 0 230 210"><g fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M74 80 C52 62 40 42 20 36 M42 50 L30 66 M72 72 C62 48 72 26 64 8 M66 30 L84 20"/><path d="M144 74 C160 54 174 44 198 40 M170 50 L182 68 M140 66 C146 42 138 26 152 10"/><path d="M78 132 C66 152 48 162 30 172 M54 158 L48 180"/><path d="M128 134 C146 152 160 174 190 196"/></g><g fill="#ffe680" stroke="#111" stroke-width="3"><rect x="138" y="140" width="18" height="11" rx="5.5" transform="rotate(42 147 145)"/><rect x="156" y="160" width="18" height="11" rx="5.5" transform="rotate(42 165 165)"/><rect x="173" y="179" width="16" height="10" rx="5" transform="rotate(42 181 184)"/></g><path d="M58 104 C52 70 82 52 108 56 C138 58 160 76 156 106 C152 134 128 146 104 144 C78 142 62 130 58 104Z" fill="#ffb3c7" stroke="#111" stroke-width="4.5"/><ellipse cx="90" cy="96" rx="12" ry="15" fill="#fff" stroke="#111" stroke-width="3.5"/><ellipse cx="124" cy="95" rx="12" ry="15" fill="#fff" stroke="#111" stroke-width="3.5"/><circle cx="93" cy="100" r="5.5" fill="#111"/><circle cx="127" cy="99" r="5.5" fill="#111"/><path d="M94 122 Q108 134 122 121" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/><path d="M104 128 Q108 138 114 128" fill="#ff7096" stroke="#111" stroke-width="2.5"/><ellipse cx="76" cy="116" rx="7" ry="4" fill="#ff8fab"/><ellipse cx="140" cy="115" rx="7" ry="4" fill="#ff8fab"/></symbol>
+<symbol id="dd-brain" viewBox="0 0 210 190"><path d="M100 132 L98 160 M84 170 L98 160 L114 172" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 112 C12 106 10 70 34 60 C30 32 60 18 82 30 C94 10 128 12 136 32 C162 22 188 44 178 72 C200 86 190 120 162 118 C152 138 120 140 104 126 C88 142 54 136 40 112Z" fill="#c9b6ff" stroke="#111" stroke-width="4.5" stroke-linejoin="round"/><g fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round"><path d="M56 60 C68 48 84 56 78 70"/><path d="M108 38 C120 50 110 60 124 68"/><path d="M152 60 C140 72 156 84 146 96"/><path d="M58 98 C66 90 74 104 60 108"/></g><ellipse cx="88" cy="88" rx="11" ry="14" fill="#fff" stroke="#111" stroke-width="3.5"/><ellipse cx="122" cy="88" rx="11" ry="14" fill="#fff" stroke="#111" stroke-width="3.5"/><circle cx="86" cy="92" r="5" fill="#111"/><circle cx="120" cy="92" r="5" fill="#111"/><path d="M94 110 Q105 118 116 109" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round"/><g stroke="#111" stroke-width="3.5" stroke-linecap="round"><path d="M30 26 L20 16"/><path d="M42 18 L40 4"/><path d="M178 26 L190 14"/></g></symbol>
+<symbol id="dd-mri" viewBox="0 0 260 170"><rect x="22" y="18" width="160" height="128" rx="46" fill="#9fd8ff" stroke="#111" stroke-width="4.5"/><circle cx="102" cy="82" r="40" fill="#fff" stroke="#111" stroke-width="4.5"/><circle cx="102" cy="82" r="28" fill="none" stroke="#111" stroke-width="2.5" stroke-dasharray="6 7"/><rect x="66" y="98" width="180" height="14" rx="5" fill="#fff" stroke="#111" stroke-width="4"/><path d="M90 112 L84 152 M222 112 L228 152 M70 152 L240 152" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/><path d="M200 98 C200 84 214 80 222 88 C230 80 244 86 240 98" fill="#ffe680" stroke="#111" stroke-width="3.5"/><g fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round"><path d="M196 34 C204 42 204 54 196 62"/><path d="M210 26 C224 40 224 56 210 70"/></g><circle cx="46" cy="38" r="5" fill="#111"/></symbol>
+<symbol id="dd-magnet" viewBox="0 -12 140 172"><path d="M30 20 L30 80 C30 120 110 120 110 80 L110 20 L82 20 L82 80 C82 94 58 94 58 80 L58 20 Z" fill="#ff8fa3" stroke="#111" stroke-width="4.5" stroke-linejoin="round"/><path d="M30 20 L58 20 L58 42 L30 42Z M82 20 L110 20 L110 42 L82 42Z" fill="#fff" stroke="#111" stroke-width="4.5" stroke-linejoin="round"/><g fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round"><path d="M22 6 L14 -4"/><path d="M44 4 L44 -8"/><path d="M120 6 L130 -4"/></g><path d="M66 128 L58 146 L72 140 L66 158" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="dd-spark" viewBox="0 0 40 40"><path d="M20 2 C22 14 26 18 38 20 C26 22 22 26 20 38 C18 26 14 22 2 20 C14 18 18 14 20 2Z" fill="#d9ff5b" stroke="#111" stroke-width="3" stroke-linejoin="round"/></symbol>
+<symbol id="dd-bolt" viewBox="0 0 40 60"><path d="M24 2 L6 34 L20 34 L14 58 L34 22 L20 22 Z" fill="#ffe680" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/></symbol>
+<symbol id="dd-scribble" viewBox="0 0 120 60"><path d="M6 40 C20 10 30 50 42 26 C52 6 60 46 72 24 C82 6 92 44 104 22 C108 14 112 14 116 18" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="dd-bricks" viewBox="0 0 120 70"><g fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"><path d="M10 30 L110 30 M14 52 L104 52 M10 30 L10 52 M60 30 L60 52 M104 30 L104 52 M34 8 L96 8 M34 8 L34 30 M80 8 L80 30 M96 8 L96 30 M48 52 L48 66 M2 52 L118 52"/></g></symbol>
+</svg>
 <a class="skip" href="#mapband" data-i18n="skip">Skip to the concept map</a>
 <div id="progress" aria-hidden="true"></div>
 <nav class="topnav" aria-label="Sections" data-i18n-attr="aria-label=navAria">
@@ -25,13 +39,18 @@
 </nav>
 
 <header class="band hero" id="top">
-<div class="aurora" aria-hidden="true"></div>
+<div class="doodles" aria-hidden="true">
+<svg class="dd cloud c1"><use href="#dd-cloud"/></svg><svg class="dd cloud c2"><use href="#dd-cloud"/></svg><svg class="dd cloud c3"><use href="#dd-cloud"/></svg>
+<svg class="dd bricks b1"><use href="#dd-bricks"/></svg><svg class="dd scribble s1"><use href="#dd-scribble"/></svg>
+<svg class="dd mascot m-neuron"><use href="#dd-neuron"/></svg>
+<svg class="dd spark k1"><use href="#dd-spark"/></svg><svg class="dd spark k2"><use href="#dd-spark"/></svg><svg class="dd bolt t1"><use href="#dd-bolt"/></svg>
+</div>
 <canvas id="hero3d" role="img" aria-label="3D brain made of points, with the concept graph inside it. Drag to turn it, click a node to open it." data-i18n-attr="aria-label=heroAria"></canvas>
 <span id="hero-tip" class="hero-tip" hidden></span>
 <div class="wrap">
-<p class="eyebrow" data-i18n="eyebrow">Interactive study atlas · neuroscience × MRI</p>
+<p class="eyebrow sticker" data-i18n="eyebrow">Interactive study atlas · neuroscience × MRI</p>
 <h1 data-i18n="h1">Neuroscience &amp; MRI concept map</h1>
-<p class="lead" data-i18n="lead">Every concept is a node; every line is a stated relationship. Pick a node to read it, follow its links, test yourself and keep notes. Domains 01 and 02 are complete; gold nodes preview where they lead in Domains 03 and 04.</p>
+<p class="lead" data-i18n="lead">Every concept is a <mark class="hl">node</mark>; every line is a stated <mark class="hl">relationship</mark>. Pick a node to read it, follow its links, test yourself and keep notes. Domains 01 and 02 are complete; gold nodes preview where they lead in Domains 03 and 04.</p>
 <ul class="stats" aria-label="At a glance" data-i18n-attr="aria-label=statsAria">
 <li><b data-count="concepts">0</b><span data-i18n="stConcepts">concepts</span></li>
 <li><b data-count="links">0</b><span data-i18n="stLinks">relationships</span></li>
@@ -47,7 +66,7 @@
 <button class="chip" data-f="1" aria-pressed="true"><i style="background:var(--d1)"></i><span data-i18n="chip1">01 Neuroscience</span></button>
 <button class="chip" data-f="2" aria-pressed="true"><i style="background:var(--d2)"></i><span data-i18n="chip2">02 MRI physics</span></button>
 <button class="chip" data-f="34" aria-pressed="true"><i style="background:var(--nx)"></i><span data-i18n="chip34">03–04 preview</span></button>
-<button class="chip" data-f="0" aria-pressed="true"><i style="border:2px dashed #fff"></i><span data-i18n="chip0">My nodes</span></button>
+<button class="chip" data-f="0" aria-pressed="true"><i style="border:2px dashed #111"></i><span data-i18n="chip0">My nodes</span></button>
 </div>
 </div>
 <a class="cue" href="#mapband"><span data-i18n="cue">Scroll to explore</span> <i aria-hidden="true"></i></a>
@@ -71,7 +90,8 @@
 
 <section class="band lab" id="dg-lab">
 <div class="wrap">
-<p class="kicker" data-i18n="labKick">Domain 02 · hands-on</p>
+<p class="kicker sticker" data-i18n="labKick">Domain 02 · hands-on</p>
+<svg class="dd mascot sec m-magnet" aria-hidden="true"><use href="#dd-magnet"/></svg>
 <h2 data-i18n="labH">Contrast lab: why white matter is bright on T1 and dark on T2</h2>
 <p class="mute intro" data-i18n="labP">Move TR, TE and TI and watch the same three tissues swap brightness. This is the core idea that links Domain 02 physics to every brain scan you will read.</p>
 <div class="labgrid">
@@ -106,7 +126,8 @@
 
 <section class="band mri" id="mri3d">
 <div class="wrap">
-<p class="kicker" data-i18n="mriKick">Domain 03 · real anatomy</p>
+<p class="kicker sticker" data-i18n="mriKick">Domain 03 · real anatomy</p>
+<svg class="dd mascot sec m-mri" aria-hidden="true"><use href="#dd-mri"/></svg>
 <h2 data-i18n="mriH">3D MRI viewer: find the structures in a real brain</h2>
 <p class="mute intro" data-i18n="mriP">This is a real T1-weighted template, the MNI152 average of many adult brains, so white matter is bright and CSF is dark, just as the contrast lab predicts. Pick a landmark to jump to it, click anywhere on a slice to move the crosshair, and switch to 3D to turn the whole brain.</p>
 <div class="mrigrid">
@@ -137,7 +158,8 @@
 
 <section class="band dg" id="diagrams">
 <div class="wrap">
-<p class="kicker" data-i18n="dgKick">Domain 01 · how a signal travels</p>
+<p class="kicker sticker" data-i18n="dgKick">Domain 01 · how a signal travels</p>
+<svg class="dd mascot sec m-neuron2" aria-hidden="true"><use href="#dd-neuron"/></svg>
 <h2 data-i18n="dgH">Diagrams</h2>
 <div class="dgrid">
 <div class="wide tilt" id="dg-neuron">
@@ -235,7 +257,8 @@
 
 <section class="band quiz" id="quiz">
 <div class="wrap">
-<p class="kicker" data-i18n="quizKick">Retrieval practice</p>
+<p class="kicker sticker" data-i18n="quizKick">Retrieval practice</p>
+<svg class="dd mascot sec m-brain" aria-hidden="true"><use href="#dd-brain"/></svg>
 <h2 data-i18n="quizH">Self-check</h2>
 <p class="mute intro" data-i18n="quizP">Retrieval beats rereading. Answer in your head first, then reveal. Cards you mark for review come back more often.</p>
 <div class="qrow">
@@ -255,7 +278,8 @@
 
 <section class="band bs" id="brainstorm">
 <div class="wrap">
-<p class="kicker" data-i18n="bsKick">Your space</p>
+<p class="kicker sticker" data-i18n="bsKick">Your space</p>
+<svg class="dd sec m-spark" aria-hidden="true"><use href="#dd-spark"/></svg>
 <h2 data-i18n="bsH">Brainstorm: add your own nodes</h2>
 <p class="mute intro"><span data-i18n="bsP">A question, an idea, a paper you read, a link you suspect. Attach it to a concept with a relationship and it joins the map as a dashed node.</span> <span id="sync"></span></p>
 <div class="two">
@@ -289,8 +313,8 @@
 
 <script src="js/data.js?v=84d09776"></script>
 <script src="js/data.vi.js?v=50948264"></script>
-<script src="js/i18n.js?v=3f9c16ea"></script>
+<script src="js/i18n.js?v=9802d055"></script>
 <script src="js/app.js?v=340b2382"></script>
-<script type="module" src="js/build/enhance-H5LB7AKP.js"></script>
+<script type="module" src="js/build/enhance-NAGVOB6X.js"></script>
 </body>
 </html>

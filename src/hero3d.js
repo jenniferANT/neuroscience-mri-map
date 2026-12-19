@@ -4,7 +4,7 @@
 // Drag to turn, hover a node for its name, click to open it. Scroll dissolves the brain.
 import {
   WebGLRenderer, Scene, PerspectiveCamera, SphereGeometry, MeshBasicMaterial, InstancedMesh, Object3D,
-  BufferGeometry, Float32BufferAttribute, BufferAttribute, Points, ShaderMaterial, AdditiveBlending,
+  BufferGeometry, Float32BufferAttribute, Points, ShaderMaterial, NormalBlending,
   LineSegments, LineBasicMaterial, Group, Raycaster, Vector2, Vector3, Color
 } from "three";
 
@@ -26,24 +26,29 @@ void main(){
   // far side of the brain fades, so it reads as a solid 3D shape
   vAlpha *= mix(1.0, clamp(1.5 - (-mv.z - 6.2) / 2.6, 0.18, 1.0), uDepth);
 }`;
+// Ink on paper: soft dots for the brain, flat pastel discs with a black outline for nodes and spikes.
 const FRAG = `
-uniform float uOpacity; varying vec3 vColor; varying float vAlpha;
+uniform float uOpacity, uRing; varying vec3 vColor; varying float vAlpha;
 void main(){
   float d = length(gl_PointCoord - 0.5);
   if (d > 0.5) discard;
-  float a = smoothstep(0.5, 0.0, d);
-  gl_FragColor = vec4(vColor, a * a * vAlpha * uOpacity);
+  if (uRing > 0.5) {
+    vec3 c = d > 0.33 ? vec3(0.067) : vColor;
+    gl_FragColor = vec4(c, uOpacity * smoothstep(0.5, 0.46, d));
+    return;
+  }
+  gl_FragColor = vec4(vColor, smoothstep(0.5, 0.2, d) * vAlpha * uOpacity * 0.55);
 }`;
 
-function cloud(n, { twinkle = 1 } = {}) {
+function cloud(n, { twinkle = 1, ring = 0 } = {}) {
   const g = new BufferGeometry();
   g.setAttribute("position", new Float32BufferAttribute(new Float32Array(n * 3), 3));
   g.setAttribute("aColor", new Float32BufferAttribute(new Float32Array(n * 3), 3));
   g.setAttribute("aSize", new Float32BufferAttribute(new Float32Array(n), 1));
   g.setAttribute("aSeed", new Float32BufferAttribute(new Float32Array(n), 1));
   const m = new ShaderMaterial({
-    vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, blending: AdditiveBlending,
-    uniforms: { uTime: { value: 0 }, uScale: { value: 400 }, uSpread: { value: 0 }, uTwinkle: { value: twinkle }, uOpacity: { value: 1 }, uDepth: { value: 0 } }
+    vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, blending: NormalBlending,
+    uniforms: { uTime: { value: 0 }, uScale: { value: 400 }, uSpread: { value: 0 }, uTwinkle: { value: twinkle }, uOpacity: { value: 1 }, uDepth: { value: 0 }, uRing: { value: ring } }
   });
   const p = new Points(g, m);
   p.frustumCulled = false;
@@ -76,7 +81,7 @@ export async function startHero(canvas, tip) {
     const nO = buf[0] | buf[1] << 8, nW = buf[2] | buf[3] << 8, n = nO + nW;
     const pts = cloud(n); const g = pts.geometry;
     const P = g.attributes.position.array, C = g.attributes.aColor.array, S = g.attributes.aSize.array, D = g.attributes.aSeed.array;
-    const front = new Color("#ff5d8f"), top = new Color("#b28dff"), back = new Color("#4fb3ff"), wm = new Color("#7af0e0"), tmp = new Color();
+    const front = new Color("#d23a68"), top = new Color("#6a4fd6"), back = new Color("#2a74c9"), wm = new Color("#8f7cf0"), tmp = new Color();
     for (let i = 0; i < n; i++) {
       const o = 4 + i * 3;
       const x = buf[o] / 255 * 160 - 80, y = buf[o + 1] / 255 * 200 - 115, z = buf[o + 2] / 255 * 170 - 75;
@@ -85,28 +90,28 @@ export async function startHero(canvas, tip) {
       if (i < nO) {
         const a = Math.min(1, Math.max(0, (y + 105) / 175)); // posterior 0 → anterior 1
         tmp.copy(back).lerp(top, Math.min(1, a * 1.6)).lerp(front, Math.max(0, a - 0.55) / 0.45);
-        S[i] = 0.05; tmp.multiplyScalar(0.75);
+        S[i] = 0.03; tmp.lerp(new Color("#111"), 0.25);
       } else {
         const a = Math.min(1, Math.max(0, (y + 95) / 150));
         tmp.copy(back).lerp(top, Math.min(1, a * 1.6)).lerp(front, Math.max(0, a - 0.55) / 0.45).lerp(wm, 0.35);
-        S[i] = 0.04; tmp.multiplyScalar(0.4);
+        S[i] = 0.026; tmp.lerp(wm, 0.5);
       }
       C[i * 3] = tmp.r; C[i * 3 + 1] = tmp.g; C[i * 3 + 2] = tmp.b;
       D[i] = Math.random();
     }
-    pts.material.uniforms.uDepth.value = 1;
+    pts.material.uniforms.uDepth.value = 1; pts.material.uniforms.uTwinkle.value = 0.35;
     brain.add(pts); all.push(pts);
   }
 
   // ---------- dust ----------
-  const dust = cloud(500);
+  const dust = cloud(0);
   {
     const g = dust.geometry, P = g.attributes.position.array, C = g.attributes.aColor.array, S = g.attributes.aSize.array, D = g.attributes.aSeed.array;
     for (let i = 0; i < 500; i++) {
       const r = 5 + Math.random() * 9, t = Math.random() * Math.PI * 2, u = Math.random() * 2 - 1, s = Math.sqrt(1 - u * u);
       P[i * 3] = r * s * Math.cos(t); P[i * 3 + 1] = r * u * 0.7; P[i * 3 + 2] = r * s * Math.sin(t) - 3;
-      const c = 0.18 + Math.random() * 0.25; C[i * 3] = c * 0.7; C[i * 3 + 1] = c * 0.85; C[i * 3 + 2] = c * 1.2;
-      S[i] = 0.03 + Math.random() * 0.04; D[i] = Math.random();
+      C[i * 3] = 0.07; C[i * 3 + 1] = 0.07; C[i * 3 + 2] = 0.07;
+      S[i] = 0.025 + Math.random() * 0.03; D[i] = Math.random();
     }
     world.add(dust); all.push(dust);
   }
@@ -130,15 +135,15 @@ export async function startHero(canvas, tip) {
     let r = 0; G.forEach(p => { p.sub(c); r = Math.max(r, p.length()); });
     G.forEach(p => { p.multiplyScalar(1.5 / r); p.x *= 0.8; p.z *= 1.2; p.y += 0.25; }); }
 
-  const domCol = { 1: new Color("#ff6b74"), 2: new Color("#72b4ff"), 3: new Color("#f2c75c"), 4: new Color("#f2c75c") };
-  const nodes = cloud(NODES.length, { twinkle: 0 });
+  const domCol = { 1: new Color("#ff8fa3"), 2: new Color("#8ec5ff"), 3: new Color("#ffd75e"), 4: new Color("#ffd75e") };
+  const nodes = cloud(NODES.length, { twinkle: 0, ring: 1 });
   const nBase = new Float32Array(NODES.length), flash = new Float32Array(NODES.length);
   {
     const g = nodes.geometry, P = g.attributes.position.array, C = g.attributes.aColor.array, D = g.attributes.aSeed.array;
     NODES.forEach((n, i) => {
       P[i * 3] = G[i].x; P[i * 3 + 1] = G[i].y; P[i * 3 + 2] = G[i].z;
       const c = domCol[n.d] || new Color("#fff"); C[i * 3] = c.r; C[i * 3 + 1] = c.g; C[i * 3 + 2] = c.b;
-      nBase[i] = n.d > 2 ? 0.26 : 0.32; D[i] = Math.random();
+      nBase[i] = n.d > 2 ? 0.15 : 0.18; D[i] = Math.random();
     });
     world.add(nodes); all.push(nodes);
   }
@@ -147,18 +152,19 @@ export async function startHero(canvas, tip) {
   world.add(pick);
   const lp = []; links.forEach(([a, b]) => lp.push(G[a].x, G[a].y, G[a].z, G[b].x, G[b].y, G[b].z));
   const lg = new BufferGeometry(); lg.setAttribute("position", new Float32BufferAttribute(lp, 3));
-  const lines = new LineSegments(lg, new LineBasicMaterial({ color: 0x9cc4ff, transparent: true, opacity: 0.22, blending: AdditiveBlending, depthWrite: false }));
+  const lines = new LineSegments(lg, new LineBasicMaterial({ color: 0x111111, transparent: true, opacity: 0.45, depthWrite: false }));
   world.add(lines);
 
   // ---------- spikes travelling along relationships ----------
   const adj = NODES.map(() => []);
   links.forEach(([a, b], li) => { adj[a].push([li, 1]); adj[b].push([li, -1]); });
-  const K = reduce ? 0 : 36, TR = 4;
-  const spikes = cloud(K * TR, { twinkle: 0 });
+  const K = reduce ? 0 : 24, TR = 1;
+  const spikes = cloud(K * TR, { twinkle: 0, ring: 1 });
   const sp = [];
   for (let k = 0; k < K; k++) sp.push({ li: Math.floor(Math.random() * links.length), dir: Math.random() < 0.5 ? 1 : -1, t: Math.random(), v: 0.35 + Math.random() * 0.5 });
   { const g = spikes.geometry, C = g.attributes.aColor.array, S = g.attributes.aSize.array;
-    for (let i = 0; i < K * TR; i++) { const f = 1 - (i % TR) / TR; C[i * 3] = 1 * f; C[i * 3 + 1] = 0.86 * f; C[i * 3 + 2] = 0.6 * f; S[i] = 0.2 * (0.45 + 0.55 * f); } }
+    const sc = [new Color("#d9ff5b"), new Color("#ffe680"), new Color("#6ee6f7")];
+    for (let i = 0; i < K * TR; i++) { const c = sc[i % 3]; C[i * 3] = c.r; C[i * 3 + 1] = c.g; C[i * 3 + 2] = c.b; S[i] = 0.1; } }
   if (K) { world.add(spikes); all.push(spikes); }
   const ends = l => [links[l.li][l.dir > 0 ? 0 : 1], links[l.li][l.dir > 0 ? 1 : 0]];
   function stepSpikes(dt) {
@@ -249,10 +255,10 @@ export async function startHero(canvas, tip) {
     }
     nodes.material.uniforms.uSpread.value = reduce ? 0 : e * 2;
     nodes.material.uniforms.uOpacity.value = 1 - e;
-    lines.material.opacity = 0.22 * (1 - e) * (1 - scrollP * 0.6);
+    lines.material.opacity = 0.45 * (1 - e) * (1 - scrollP * 0.6);
     if (K) { stepSpikes(dt); spikes.material.uniforms.uOpacity.value = 1 - e; }
     const S = nodes.geometry.attributes.aSize.array;
-    for (let i = 0; i < S.length; i++) { flash[i] *= 0.92; S[i] = nBase[i] * (1 + flash[i] * 0.9 + (i === hover ? 0.9 : 0)); }
+    for (let i = 0; i < S.length; i++) { flash[i] *= 0.9; S[i] = nBase[i] * (1 + flash[i] * 0.6 + (i === hover ? 0.7 : 0)); }
     nodes.geometry.attributes.aSize.needsUpdate = true;
     renderer.render(scene, camera);
     raf = (on && !reduce) || intro > 0 ? requestAnimationFrame(frame) : 0;
